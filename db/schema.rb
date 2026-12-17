@@ -10,9 +10,29 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_164110) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_140003) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "stocks", force: :cascade do |t|
+    t.string "name"
+    t.string "ticker"
+    t.string "country"
+    t.string "currency"
+    t.string "exchange_platform"
+    t.date "ipo_date"
+    t.decimal "market_capitalization"
+    t.string "industry"
+    t.string "web_url"
+    t.decimal "share_outstanding"
+    t.decimal "share_floating"
+    t.decimal "price_current"
+    t.decimal "price_open"
+    t.decimal "price_day_high"
+    t.decimal "price_day_low"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false

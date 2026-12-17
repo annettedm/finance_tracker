@@ -16,24 +16,23 @@
         </li>
       <% end %>
     </ul>
-  <% end %>
+    <% else %>
+    
+       <hr>
 
-  <hr>
-
-  <% if @profile.present? && @quote.present? && @quote["c"].to_f > 0 %>
-    <h2><%= @profile["name"] %> (<%= @profile["ticker"] %>)</h2>
-    <p><strong>Exchange:</strong> <%= @profile["exchange"] %> | <strong>Industry:</strong> <%= @profile["finnhubIndustry"] %></p>
-    <p style="font-size: 1.5rem;">
-      <strong>Current Price:</strong> $<%= number_with_precision(@quote["c"], precision: 2) %>
-      (<%= @quote["dp"].to_f >= 0 ? "+" : "" %><%= number_with_precision(@quote["dp"], precision: 2) %>%)
-    </p>
-    <ul>
-      <li><strong>Open:</strong> $<%= number_with_precision(@quote["o"], precision: 2) %></li>
-      <li><strong>Day High:</strong> $<%= number_with_precision(@quote["h"], precision: 2) %></li>
-      <li><strong>Day Low:</strong> $<%= number_with_precision(@quote["l"], precision: 2) %></li>
-      <li><strong>Previous Close:</strong> $<%= number_with_precision(@quote["pc"], precision: 2) %></li>
-    </ul>
-  <% else %>
-    <p>No quote data found for <strong><%= @symbol %></strong>. Verify your API key or try a US ticker symbol (e.g., AAPL, MSFT, NVDA).</p>
+    <% if @company.present? && @company.price_current&.to_f > 0 %>
+      <h2><%= @company.name %> (<%= @company.ticker %>)</h2>
+      <p><strong>Exchange:</strong> <%= @company.exchange_platform %> | <strong>Industry:</strong> <%= @company.industry %></p>
+      <p style="font-size: 1.5rem;">
+        <strong>Current Price:</strong> $<%= number_with_precision(@company.price_current, precision: 2) %>
+      </p>
+      <ul>
+        <li><strong>Open:</strong> $<%= number_with_precision(@company.price_open, precision: 2) %></li>
+        <li><strong>Day High:</strong> $<%= number_with_precision(@company.price_day_high, precision: 2) %></li>
+        <li><strong>Day Low:</strong> $<%= number_with_precision(@company.price_day_low, precision: 2) %></li>
+      </ul>
+    <% else %>
+      <p>No quote data found for <strong><%= @symbol %></strong>. Verify your API key or try a US ticker symbol (e.g., AAPL, MSFT, NVDA).</p>
+    <% end %>
   <% end %>
 </div>

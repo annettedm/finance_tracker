@@ -1,0 +1,35 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  ticker: MyString
+  name: MyString
+  country: MyString
+  currency: MyString
+  exchange_platform: MyString
+  ipo_date: 2026-12-17
+  market_capitalization: 9.99
+  industry: MyString
+  web_url: MyString
+  share_outstanding: 9.99
+  share_floating: 9.99
+  price_current: 9.99
+  price_open: 9.99
+  price_day_high: 9.99
+  price_day_low: 9.99
+
+two:
+  ticker: MyString
+  name: MyString
+  country: MyString
+  currency: MyString
+  exchange_platform: MyString
+  ipo_date: 2026-12-17
+  market_capitalization: 9.99
+  industry: MyString
+  web_url: MyString
+  share_outstanding: 9.99
+  share_floating: 9.99
+  price_current: 9.99
+  price_open: 9.99
+  price_day_high: 9.99
+  price_day_low: 9.99
