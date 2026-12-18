@@ -1,12 +1,13 @@
 class StocksController < ApplicationController
-  def index
-    @symbol = params[:symbol]&.strip&.upcase.presence || "AAPL"
-    client = FinnhubClient.new
+  def search_stocks
+    @symbol = params[:symbol]&.strip&.upcase
+    @query = params[:query]&.strip&.upcase
 
-    if params[:query].present?
-      @search_results = client.search_companies(params[:query])
-    end
 
-    @company = client.company @symbol
+    @search_results = Stock.search_companies(@query) if params[:query].present?
+
+    @company = Stock.find_company(@symbol) if @symbol
+
+    render "users/my_portfolio"
   end
 end

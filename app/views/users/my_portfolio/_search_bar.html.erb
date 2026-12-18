@@ -1,0 +1,12 @@
+<div class="mt-4 form-field">
+  <h3>Search stock</h3>
+  <%= form_with url: search_stocks_path, method: :get  do |f| %>
+    <div class="form-group row">
+      <div class="col-sm-6 pe-0">
+         <%= f.text_field :query, value: params[:query], placeholder: "Search company (e.g., Microsoft)", autofocus: true, class: "form-control rounded-0 rounded-start" %>
+      </div>
+      <div class="col-sm-3 ps-0">
+        <%= f.submit "Search", class: "btn rounded-0 rounded-end btn-primary" %>
+      </div>
+    <% end %>
+  </div>

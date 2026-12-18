@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "my_portfolio", to: "users#my_portfolio"
+  get "search_stocks", to: "stocks#search_stocks"
   resources :stocks, only: [ :index ]
   devise_for :users
   get "home/index"

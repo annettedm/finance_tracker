@@ -1,9 +1,11 @@
+<%= link_to "My portfolio", my_portfolio_path %>
+
 <div style="max-width: 600px; margin: 2rem auto; font-family: sans-serif;">
   <h1>Stock Lookup</h1>
 
   <!-- Search Form -->
   <%= form_with url: stocks_path, method: :get  do |f| %>
-    <%= f.text_field :query, value: params[:query], placeholder: "Search company (e.g., Microsoft)" %>
+    <%= f.text_field :query, value: params[:query], placeholder: "Search company (e.g., Microsoft)", autofocus: true %>
     <%= f.submit "Search" %>
   <% end %>
 
@@ -17,7 +19,7 @@
       <% end %>
     </ul>
     <% else %>
-    
+
        <hr>
 
     <% if @company.present? && @company.price_current&.to_f > 0 %>
