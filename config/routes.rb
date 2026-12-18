@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
+  get "my_portfolio", to: "users#my_portfolio"
+  get "search_stocks", to: "stocks#search_stocks"
+  resources :stocks, only: [ :index ]
   devise_for :users
-  get "home/index"
 
   root to: "home#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

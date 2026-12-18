@@ -1,0 +1,8 @@
+<h3>Matching Companies</h3>
+<ul>
+  <% results.each do |item| %>
+    <li>
+      <%= link_to "#{item['description']} (#{item['symbol']})", search_stocks_path(symbol: item['symbol']) %>
+    </li>
+  <% end %>
+</ul>

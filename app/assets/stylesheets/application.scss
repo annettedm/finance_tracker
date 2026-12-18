@@ -1,14 +1,14 @@
-@import "bootstrap"; 
+$primary: #015C01;
+
+@import "bootstrap";
 
 .navbar-background {
   background-color: green;
 }
 
-a {
-  color: green;
-}
 
-.btn-primary {
-  background-color: green;
-  border-color: green;
+.btn-primary:focus-visible,
+.form-control:focus-visible {
+  outline: none;
+  box-shadow: 0 0 12px 4px rgba(0, 128, 0, 0.1);
 }

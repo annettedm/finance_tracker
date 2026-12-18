@@ -1,0 +1,40 @@
+<%= link_to "My portfolio", my_portfolio_path %>
+
+<div style="max-width: 600px; margin: 2rem auto; font-family: sans-serif;">
+  <h1>Stock Lookup</h1>
+
+  <!-- Search Form -->
+  <%= form_with url: stocks_path, method: :get  do |f| %>
+    <%= f.text_field :query, value: params[:query], placeholder: "Search company (e.g., Microsoft)", autofocus: true %>
+    <%= f.submit "Search" %>
+  <% end %>
+
+  <% if @search_results.present? %>
+    <h3>Matching Companies</h3>
+    <ul>
+      <% @search_results.first(5).each do |item| %>
+        <li>
+          <%= link_to "#{item['description']} (#{item['symbol']})", stocks_path(symbol: item['symbol']) %>
+        </li>
+      <% end %>
+    </ul>
+    <% else %>
+
+       <hr>
+
+    <% if @company.present? && @company.price_current&.to_f > 0 %>
+      <h2><%= @company.name %> (<%= @company.ticker %>)</h2>
+      <p><strong>Exchange:</strong> <%= @company.exchange_platform %> | <strong>Industry:</strong> <%= @company.industry %></p>
+      <p style="font-size: 1.5rem;">
+        <strong>Current Price:</strong> $<%= number_with_precision(@company.price_current, precision: 2) %>
+      </p>
+      <ul>
+        <li><strong>Open:</strong> $<%= number_with_precision(@company.price_open, precision: 2) %></li>
+        <li><strong>Day High:</strong> $<%= number_with_precision(@company.price_day_high, precision: 2) %></li>
+        <li><strong>Day Low:</strong> $<%= number_with_precision(@company.price_day_low, precision: 2) %></li>
+      </ul>
+    <% else %>
+      <p>No quote data found for <strong><%= @symbol %></strong>. Verify your API key or try a US ticker symbol (e.g., AAPL, MSFT, NVDA).</p>
+    <% end %>
+  <% end %>
+</div>
