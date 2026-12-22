@@ -1,46 +1,61 @@
+<% attribute_groups = [
+  [
+    ["Currency", company.currency],
+    ["Industry", company.industry],
+    ["Exchange platform", company.exchange_platform],
+    ["Website", link_to(company.web_url, company.web_url, target: "_blank", rel: "noopener noreferrer")]
+  ],
+  [
+    ["Country", company.country],
+    ["IPO date", company.ipo_date],
+    ["Shares outstanding", company.share_outstanding],
+    ["Shares floating", company.share_floating]
+  ],
+  [
+    ["Open price", "$#{number_with_precision(company.price_open, precision: 2)}"],
+    ["Day high", "$#{number_with_precision(company.price_day_high, precision: 2)}"],
+    ["Day low", "$#{number_with_precision(company.price_day_low, precision: 2)}"],
+    ["Market capitalization", "$#{number_with_precision(company.market_capitalization, precision: 2)}"]
+  ]
+] %>
+
 <div class="mt-4">
-  <% if symbol.present? && company.nil?%>
+  <% if symbol.present? && company.nil? %>
     <h5>No companies found. Might be a typo or there is no such a company.</h5>
-  <% elsif company.present?  && company.price_current&.to_f > 0 %>
-    <div class="card" style="width: 38rem;">
+  <% elsif company.present? && company.price_current&.to_f > 0 %>
+    <h4>Search results</h4>
+    <div class="card">
       <h5 class="card-header">
         <%= company.ticker %>
       </h5>
       <div class="card-body">
         <h5 class="card-title">
-          <%= company.name %> with the current price <strong>$<%= number_with_precision(company.price_current, precision: 2) %></strong> 
+          <%= company.name %> with the current price <strong>$<%= number_with_precision(company.price_current, precision: 2) %></strong>
         </h5>
+
         <div class="tables">
-          <table class="table">
-            <tbody>
-              <tr>
-                <th scope="row">Currency</th>
-                <td><%= company.currency %></td>
-              </tr>
-              <tr>
-                <th scope="row">Industry</th>
-                <td><%= company.industry %></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="row g-3">
+            <% attribute_groups.each do |group| %>
+              <div class="col-12 col-md-4">
+                <div class="table-responsive">
+                  <table class="table table-borderless">
+                    <tbody>
+                      <% group.each do |label, value| %>
+                        <tr>
+                          <th scope="row"><%= label %></th>
+                          <td class="text-end"><%= value %></td>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            <% end %>
+          </div>
         </div>
-        <a href="#" class="btn btn-primary">Go somewhere</a>
+
+        <%= link_to "Add to portfolio", root_path, class: "btn btn-primary" %>
       </div>
     </div>
-
-
-
-    <p><strong>Exchange:</strong> <%= company.exchange_platform %> | <strong>Industry:</strong> <%= company.industry %></p>
-    <p style="font-size: 1.5rem;">
-      
-    </p>
-    <ul>
-      <li><strong>Open:</strong> $<%= number_with_precision(company.price_open, precision: 2) %></li>
-      <li><strong>Day High:</strong> $<%= number_with_precision(company.price_day_high, precision: 2) %></li>
-      <li><strong>Day Low:</strong> $<%= number_with_precision(company.price_day_low, precision: 2) %></li>
-    </ul>
   <% end %>
-
-  
 </div>
-
