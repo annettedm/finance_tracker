@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   resources :user_stocks
   get "my_portfolio", to: "users#my_portfolio"
   get "search_stocks", to: "stocks#search_stocks"
+  post "add_stocks", to: "stocks#add_stocks"
   resources :stocks, only: [ :index ]
   devise_for :users
 

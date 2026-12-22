@@ -1,24 +1,3 @@
-<% attribute_groups = [
-  [
-    ["Currency", company.currency],
-    ["Industry", company.industry],
-    ["Exchange platform", company.exchange_platform],
-    ["Website", link_to(company.web_url, company.web_url, target: "_blank", rel: "noopener noreferrer")]
-  ],
-  [
-    ["Country", company.country],
-    ["IPO date", company.ipo_date],
-    ["Shares outstanding", company.share_outstanding],
-    ["Shares floating", company.share_floating]
-  ],
-  [
-    ["Open price", "$#{number_with_precision(company.price_open, precision: 2)}"],
-    ["Day high", "$#{number_with_precision(company.price_day_high, precision: 2)}"],
-    ["Day low", "$#{number_with_precision(company.price_day_low, precision: 2)}"],
-    ["Market capitalization", "$#{number_with_precision(company.market_capitalization, precision: 2)}"]
-  ]
-] %>
-
 <div class="mt-4">
   <% if symbol.present? && company.nil? %>
     <h5>No companies found. Might be a typo or there is no such a company.</h5>
@@ -35,26 +14,82 @@
 
         <div class="tables">
           <div class="row g-3">
-            <% attribute_groups.each do |group| %>
-              <div class="col-12 col-md-4">
-                <div class="table-responsive">
-                  <table class="table table-borderless">
-                    <tbody>
-                      <% group.each do |label, value| %>
-                        <tr>
-                          <th scope="row"><%= label %></th>
-                          <td class="text-end"><%= value %></td>
-                        </tr>
-                      <% end %>
-                    </tbody>
-                  </table>
-                </div>
+            <div class="col-12 col-md-5">
+              <div class="table-responsive">
+                <table class="table table-borderless">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Currency</th>
+                      <td class="text-end"><%= company.currency %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Industry</th>
+                      <td class="text-end"><%= company.industry %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Exchange platform</th>
+                      <td class="text-end"><%= company.exchange_platform %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Website</th>
+                      <td class="text-end"><%= link_to(company.web_url, company.web_url, target: "_blank", rel: "noopener noreferrer") %></td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
-            <% end %>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="table-responsive">
+                <table class="table table-borderless">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Country</th>
+                      <td class="text-end"><%= company.country %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">IPO date</th>
+                      <td class="text-end"><%= company.ipo_date %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Shares outstanding</th>
+                      <td class="text-end"><%= company.share_outstanding %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Shares floating</th>
+                      <td class="text-end"><%= company.share_floating %></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="col-12 col-md-3">
+              <div class="table-responsive">
+                <table class="table table-borderless">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Open price</th>
+                      <td class="text-end"><%= number_with_precision(company.price_open, precision: 2) %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Day high</th>
+                      <td class="text-end"><%= number_with_precision(company.price_day_high, precision: 2) %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Day low</th>
+                      <td class="text-end"><%= number_with_precision(company.price_day_low, precision: 2) %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Market capitalization</th>
+                      <td class="text-end">$<%= number_with_precision(company.market_capitalization, precision: 2) %></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
 
-        <%= link_to "Add to portfolio", root_path, class: "btn btn-primary" %>
+        <%= link_to "Add to portfolio", add_stocks_path, class: "btn btn-primary" %>
       </div>
     </div>
   <% end %>
