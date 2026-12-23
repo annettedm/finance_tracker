@@ -6,18 +6,23 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <%= link_to "My portfolio", my_portfolio_path, class: "nav-link #{'active' if request.path == my_portfolio_path || request.path == search_stocks_path}" %>
-        </li>
-      </ul>
-
-      <ul class="navbar-nav ms-auto">
-        <% if user_signed_in? %>
+      <% if user_signed_in? %>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <%= link_to "My portfolio", my_portfolio_path, class: "nav-link #{'active' if request.path == my_portfolio_path || request.path == search_stocks_path}" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Friends", friends_path, class: "nav-link #{'active' if request.path == my_portfolio_path }" %>
+          </li>
+        </ul>
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <%= current_user.full_name %>
-            </a>
+            <%= link_to current_user.full_name, "#",
+                        class: "nav-link dropdown-toggle",
+                        id: "navbarDropdown",
+                        role: "button",
+                        data: { bs_toggle: "dropdown"}, 
+                        aria: { expanded: "false" } %>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
               <li>
                 <%= link_to "Edit profile", edit_user_registration_path, class: "dropdown-item" %>
@@ -27,15 +32,17 @@
               </li>
             </ul>
           </li>
+        </ul>
         <% else %>
-          <li class="nav-item">
-            <%= link_to "Sign in", new_user_session_path, class: "nav-link" %>
-          </li>
-          <li class="nav-item">
-            <%= link_to "Sign up", new_user_registration_path, class: "nav-link" %>
-          </li>
-        <% end %>
-      </ul>
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <%= link_to "Sign in", new_user_session_path, class: "nav-link" %>
+            </li>
+            <li class="nav-item">
+              <%= link_to "Sign up", new_user_registration_path, class: "nav-link" %>
+            </li>
+          </ul>
+      <% end %>
     </div>
   </div>
 </nav>
