@@ -1,0 +1,33 @@
+<div class="mt-5">
+  <h2>Tracked stocks</h2>
+  <% if tracked_stocks.present? %>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th scope="col">Ticker</th>
+          <th scope="col">Name</th>
+          <th scope="col">Industry</th>
+          <th scope="col">Price</th>
+          <th scope="col">IPO date</th>
+          <th scope="col" class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% tracked_stocks.each do |stock| %>
+          <tr>
+            <th scope="row"><%= stock.ticker %></th>
+            <td><%= stock.name %></td>
+            <td><%= stock.industry %></td>
+            <td>$<%= stock.price_current %></td>
+            <td><%= stock.ipo_date %></td>
+            <td class="text-end">
+              <%= button_to 'Remove', remove_stock_path(stock), method: :delete, form: { data: { turbo_confirm: "Are you sure you would like to remove the company?"}}, class: "btn btn-sm btn-warning" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>You track no stocks for now.</p>
+  <% end %>
+</div>

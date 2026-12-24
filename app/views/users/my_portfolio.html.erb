@@ -1,34 +1,7 @@
-<%= link_to 'Stocks', stocks_path %>
 <h1>My portfolio</h1>
 
-<!-- Search Form -->
 <%= render 'users/my_portfolio/search_bar' %>
 
-  <div class="mt-4">
-    <% if !@search_results && !@symbol && !@company %>
-      <p>Enter a company name or a tickersymbol (e.g., AAPL, MSFT, NVDA). </p>
-    <% elsif @search_results%>
-        <% if @search_results.empty? %>
-          <h5>No companies found. Might be a typo or there is no such a company.</h5>
-        <% else %>
-          <%= render "users/my_portfolio/search_results", results: @search_results %>
-        <% end %>
-    <% elsif @company.present?  && @company.price_current&.to_f > 0 %>
-      <h2><%= @company.name %> (<%= @company.ticker %>)</h2>
-      <p><strong>Exchange:</strong> <%= @company.exchange_platform %> | <strong>Industry:</strong> <%= @company.industry %></p>
-      <p style="font-size: 1.5rem;">
-        <strong>Current Price:</strong> $<%= number_with_precision(@company.price_current, precision: 2) %>
-      </p>
-      <ul>
-        <li><strong>Open:</strong> $<%= number_with_precision(@company.price_open, precision: 2) %></li>
-        <li><strong>Day High:</strong> $<%= number_with_precision(@company.price_day_high, precision: 2) %></li>
-        <li><strong>Day Low:</strong> $<%= number_with_precision(@company.price_day_low, precision: 2) %></li>
-      </ul>
-    <% else %>
-      <p>No quote data found for <strong><%= @symbol %></strong>. Verify your API key or try a US ticker symbol (e.g., AAPL, MSFT, NVDA).</p>
-    <% end %>
-  </div>
-  
- 
- 
-</div>
+<%= render "users/my_portfolio/stock_card", company: @company, symbol: @symbol %>
+
+<%= render "users/my_portfolio/tracked_stocks", tracked_stocks: @tracked_stocks %>

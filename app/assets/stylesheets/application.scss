@@ -1,9 +1,19 @@
 $primary: #015C01;
 
+$body-color: #203422;
+$headings-color: #014b0c;
+$link-color: #17874b;
+$text-muted: #6b806c;
+
+
 @import "bootstrap";
 
 .navbar-background {
   background-color: green;
+}
+
+.navbar-brand {
+  margin-top: -0.25rem;
 }
 
 

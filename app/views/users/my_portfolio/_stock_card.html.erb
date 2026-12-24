@@ -1,0 +1,108 @@
+<div class="mt-4">
+  <h3>Company found</h3>
+  <% if symbol.present? && company.nil? %>
+    <h5>No companies found. Might be a typo or there is no such a company.</h5>
+  <% elsif company.present? && company.price_current&.to_f > 0 %>
+    <div class="card">
+      <h5 class="card-header">
+        <%= company.ticker %>
+        <% unless current_user.can_track_stock?(company.ticker) %>
+          <span class="ms-1 badge text-bg-secondary">
+              You are already tracking
+              <% unless current_user.under_stocks_limit? %>
+                <%= current_user.stocks.size %> stocks
+              <% end %>
+              <% if current_user.stock_tracked?(company.ticker) %>
+                this stock.
+              <% end %>
+            </span>
+        <% end %>
+      </h5>
+      <div class="card-body">
+        <h5 class="card-title">
+          <%= company.name %> with the current price <strong>$<%= number_with_precision(company.price_current, precision: 2) %></strong>
+        </h5>
+
+        <div class="tables">
+          <div class="row g-3">
+            <div class="col-12 col-md-5">
+              <div class="table-responsive">
+                <table class="table table-borderless">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Currency</th>
+                      <td class="text-end"><%= company.currency %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Industry</th>
+                      <td class="text-end"><%= company.industry %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Exchange platform</th>
+                      <td class="text-end"><%= company.exchange_platform %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Website</th>
+                      <td class="text-end"><%= link_to(company.web_url, company.web_url, target: "_blank", rel: "noopener noreferrer") %></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="table-responsive">
+                <table class="table table-borderless">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Country</th>
+                      <td class="text-end"><%= company.country %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">IPO date</th>
+                      <td class="text-end"><%= company.ipo_date %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Shares outstanding</th>
+                      <td class="text-end"><%= company.share_outstanding %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Shares floating</th>
+                      <td class="text-end"><%= company.share_floating %></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="col-12 col-md-3">
+              <div class="table-responsive">
+                <table class="table table-borderless">
+                  <tbody>
+                    <tr>
+                      <th scope="row">Open price</th>
+                      <td class="text-end"><%= number_with_precision(company.price_open, precision: 2) %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Day high</th>
+                      <td class="text-end"><%= number_with_precision(company.price_day_high, precision: 2) %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Day low</th>
+                      <td class="text-end"><%= number_with_precision(company.price_day_low, precision: 2) %></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Market capitalization</th>
+                      <td class="text-end">$<%= number_with_precision(company.market_capitalization, precision: 2) %></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% if current_user.can_track_stock?(company.ticker) %>
+          <%= button_to "Add to portfolio", user_stocks_path(ticker: company.ticker), class: "btn btn-primary", data: { turbo_method: :post } %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
