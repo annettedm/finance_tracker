@@ -5,7 +5,9 @@
         <tr>
           <th scope="col">First name</th>
           <th scope="col">Last name</th>
+          <th scope="col">Email</th>
           <th scope="col">Companies tracked</th>
+          <th scope="col" class="text-end">Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -13,7 +15,11 @@
           <tr>
             <td><%= friend.first_name %></td>
             <td><%= friend.last_name %></td>
+            <td><%= friend.email %></td>
             <td><%= friend.stocks.size %></td>
+            <td class="text-end">
+              <%= button_to 'Stop following', '#', method: :delete, class: "btn btn-sm btn-warning" %>
+            </td>
           </tr>
         <% end %>
       </tbody>

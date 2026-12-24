@@ -1,8 +1,8 @@
 <div class="mt-4">
+  <h3>Company found</h3>
   <% if symbol.present? && company.nil? %>
     <h5>No companies found. Might be a typo or there is no such a company.</h5>
   <% elsif company.present? && company.price_current&.to_f > 0 %>
-    <h4>Search results</h4>
     <div class="card">
       <h5 class="card-header">
         <%= company.ticker %>

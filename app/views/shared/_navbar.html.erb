@@ -12,7 +12,7 @@
             <%= link_to "My portfolio", my_portfolio_path, class: "nav-link #{'active' if request.path == my_portfolio_path || request.path == search_stocks_path}" %>
           </li>
           <li class="nav-item">
-            <%= link_to "Friends", friends_path, class: "nav-link #{'active' if request.path == my_portfolio_path }" %>
+            <%= link_to "Friends", friends_path, class: "nav-link #{'active' if request.path == friends_path }" %>
           </li>
         </ul>
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">

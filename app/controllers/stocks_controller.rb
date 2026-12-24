@@ -12,6 +12,8 @@ class StocksController < ApplicationController
 
   def search_stocks
     @symbol = params[:symbol]&.strip&.upcase
+    @query = params[:query]&.strip
+
 
     if @symbol.blank?
       flash.now[:alert] = "Please enter a company name or a ticker."

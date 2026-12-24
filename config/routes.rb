@@ -1,8 +1,8 @@
 Rails.application.routes.draw do
   resources :user_stocks, only: [ :create ]
-  resources :friends, only: [ :index ]
   delete "remove_stock/:id", to: "user_stocks#destroy", as: :remove_stock
   get "my_portfolio", to: "users#my_portfolio"
+  get "friends", to: "users#friends"
   get "search_stocks", to: "stocks#search_stocks"
   devise_for :users
 
